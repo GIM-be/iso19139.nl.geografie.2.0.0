@@ -23,6 +23,7 @@
                 xmlns:foaf="http://xmlns.com/foaf/0.1/"
                 xmlns:adms="http://www.w3.org/ns/adms#"
                 xmlns:mdUtil="java:org.fao.geonet.api.records.MetadataUtils"
+                xmlns:util="java:org.fao.geonet.util.XslUtil"
                 xmlns:gmd="http://www.isotc211.org/2005/gmd"
                 exclude-result-prefixes="#all">
 
@@ -39,6 +40,8 @@
   <xsl:variable name="isCopyingDatasetInfoToDistribution"
                 as="xs:boolean"
                 select="xs:boolean($copyDatasetInfoToDistribution)"/>
+  <xsl:variable name="dcatDistributionNodeUrl"
+                select="util:getSettingValue('nodeUrl')"/>
 
   <!-- Retrieve the metadata relations (associations) -->
   <!-- $metadata contains the original metadata in ISO19139 format, not the converted to ISO19115-3.2018 -->
@@ -261,7 +264,7 @@
 
               <xsl:choose>
                 <xsl:when test="count($serviceMetadataUuid) > 0">
-                  <dcat:accessService rdf:resource="{concat('http://localhost:8080/geonetwork/srv/api/records/', $serviceMetadataUuid[1], '#resource')}"/>
+                  <dcat:accessService rdf:resource="{concat($dcatDistributionNodeUrl, 'api/records/', $serviceMetadataUuid[1], '#resource')}"/>
                 </xsl:when>
                 <xsl:otherwise>
                   <dcat:accessService>

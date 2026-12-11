@@ -47,39 +47,41 @@
   -->
 
   <xsl:template mode="iso19115-3-to-dcat"
-                match="srv:containsOperations/*/srv:connectPoint/*[not(
+                match="srv:containsOperations/*/srv:connectPoint/*/cit:linkage"
+                priority="5">
+
+    <xsl:variable name="serviceIdentification"
+                  as="node()?"
+                  select="ancestor::srv:SV_ServiceIdentification[1]"/>
+
+    <xsl:variable name="endpointDescriptionLinkages"
+                  as="node()*"
+                  select="$serviceIdentification/srv:containsOperations/*/srv:connectPoint/*[
                                 matches(cit:protocol/(gco:CharacterString|gcx:Anchor)/text(), $endpointDescriptionProtocolsExpression, 'i')
                                 or matches(cit:linkage/(gco:CharacterString|gcx:Anchor)/text(), $endpointDescriptionUrlExpression, 'i')
-                                or cit:function/*/@codeListValue = 'information')]/cit:linkage" priority="5">
+                                or cit:function/*/@codeListValue = 'information']/cit:linkage[
+                                  normalize-space((gco:CharacterString|gcx:Anchor)/text()) != ''
+                                ]"/>
 
-    <xsl:if test="count(../../preceding-sibling::srv:connectPoint) = 0">
+    <xsl:variable name="endpointUrlLinkages"
+                  as="node()*"
+                  select="$serviceIdentification/srv:containsOperations/*/srv:connectPoint/*[
+                                not(matches(cit:protocol/(gco:CharacterString|gcx:Anchor)/text(), $endpointDescriptionProtocolsExpression, 'i')
+                                or matches(cit:linkage/(gco:CharacterString|gcx:Anchor)/text(), $endpointDescriptionUrlExpression, 'i')
+                                or cit:function/*/@codeListValue = 'information')]/cit:linkage[
+                                  normalize-space((gco:CharacterString|gcx:Anchor)/text()) != ''
+                                ]"/>
+
+    <xsl:variable name="selectedEndpointLinkage"
+                  as="node()?"
+                  select="($endpointDescriptionLinkages, $endpointUrlLinkages)[1]"/>
+
+    <xsl:if test="some $selected in $selectedEndpointLinkage satisfies . is $selected">
       <xsl:variable name="urlValue" select="normalize-space((gco:CharacterString|gcx:Anchor)/text())" />
       <dcat:endpointURL rdf:resource="{if (contains($urlValue, '?')) then substring-before($urlValue, '?') else $urlValue}"/>
       <dcat:endpointDescription rdf:resource="{$urlValue}"/>
 
-      <xsl:variable name="distributionRelatedProtocol" select="//mdb:distributionInfo/*/mrd:transferOptions/*/mrd:onLine[*/cit:linkage/*/text() = $urlValue][1]/*/cit:protocol/*/text()" />
-      <xsl:if test="string($distributionRelatedProtocol)">
-        <xsl:call-template name="rdf-format-as-mediatype">
-          <xsl:with-param name="format" select="$distributionRelatedProtocol"/>
-        </xsl:call-template>
-      </xsl:if>
-    </xsl:if>
-
-  </xsl:template>
-
-  <xsl:template mode="iso19115-3-to-dcat"
-                match="srv:containsOperations/*/srv:connectPoint/*[
-                                matches(cit:protocol/(gco:CharacterString|gcx:Anchor)/text(), $endpointDescriptionProtocolsExpression, 'i')
-                                or matches(cit:linkage/(gco:CharacterString|gcx:Anchor)/text(), $endpointDescriptionUrlExpression, 'i')
-                                or cit:function/*/@codeListValue = 'information']/cit:linkage">
-
-    <xsl:if test="count(../../preceding-sibling::srv:connectPoint) = 0">
-      <dcat:endpointURL rdf:resource="{substring-before(normalize-space((gco:CharacterString|gcx:Anchor)/text()), '?')}"/>
-      <dcat:endpointDescription rdf:resource="{normalize-space((gco:CharacterString|gcx:Anchor)/text())}"/>
-
-      <xsl:variable name="urlValue" select="normalize-space((gco:CharacterString|gcx:Anchor)/text())" />
-
-      <xsl:variable name="distributionRelatedProtocol" select="//mdb:distributionInfo/*/mrd:transferOptions/*/mrd:onLine[*/cit:linkage/*/text() = $urlValue][1]/*/cit:protocol/*/text()" />
+      <xsl:variable name="distributionRelatedProtocol" select="//mdb:distributionInfo/*/mrd:transferOptions/*/mrd:onLine[normalize-space(*/cit:linkage/*/text()) = $urlValue][1]/*/cit:protocol/*/text()" />
       <xsl:if test="string($distributionRelatedProtocol)">
         <xsl:call-template name="rdf-format-as-mediatype">
           <xsl:with-param name="format" select="$distributionRelatedProtocol"/>

@@ -348,6 +348,22 @@ https://github.com/SEMICeu/iso-19139-to-dcat-ap/blob/master/alignments/iso-topic
     </xsl:if>
   </xsl:template>
 
+  <!-- URI-backed keywords from a controlled vocabulary are DCAT-AP-NL themes, not literal keywords. -->
+  <xsl:template mode="iso19115-3-to-dcat"
+                match="mdb:identificationInfo/*/mri:descriptiveKeywords/*[mri:thesaurusName]/mri:keyword[normalize-space(gcx:Anchor/@xlink:href) != '']"
+                priority="10">
+    <xsl:variable name="keywordUri" select="normalize-space(gcx:Anchor/@xlink:href)"/>
+
+    <dcat:theme>
+      <skos:Concept rdf:about="{$keywordUri}">
+        <xsl:call-template name="rdf-localised">
+          <xsl:with-param name="nodeName"
+                          select="'skos:prefLabel'"/>
+        </xsl:call-template>
+      </skos:Concept>
+    </dcat:theme>
+  </xsl:template>
+
   <!--
 RDF Property:	dcterms:spatial
 Definition:	The geographical area covered by the dataset.

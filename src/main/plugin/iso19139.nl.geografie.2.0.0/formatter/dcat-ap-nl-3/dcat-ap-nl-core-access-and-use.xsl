@@ -93,8 +93,6 @@
     <entry key="http://publications.europa.eu/resource/authority/access-right/PUBLIC">http://creativecommons.org/licenses/by-nc-nd/3.0/deed.nl</entry>
     <entry key="http://publications.europa.eu/resource/authority/access-right/PUBLIC">http://creativecommons.org/licenses/by-nc-nd/4.0/deed.nl</entry>
 
-    <!-- TODO: review other allowed values related to this license -->
-    <entry key="http://publications.europa.eu/resource/authority/access-right/PUBLIC">Geo Gedeeld licentie</entry>
   </xsl:variable>
 
   <!--
@@ -138,15 +136,14 @@
             <xsl:choose>
               <xsl:when test="$httpUriInAnchorOrText != '' and $isMappingResourceConstraintsToEuVocabulary = true()">
 
-                <xsl:variable name="licenseUriWithoutHttp"
-                              select="replace($httpUriInAnchorOrText,'https?://','')"/>
+                <xsl:variable name="normalizedLicenseUri"
+                              select="replace(lower-case(normalize-space($httpUriInAnchorOrText)), '^https?://|/+$', '')"/>
 
                 <xsl:variable name="euDcatLicense"
                               select="$euLicenses/rdf:RDF/skos:Concept[
-                                                  matches(skos:exactMatch/@rdf:resource,
-                                                          concat('https?://', $licenseUriWithoutHttp, '/?'))
-                                                  or matches(@rdf:about,
-                                                          concat('https?://', $licenseUriWithoutHttp, '/?'))]"/>
+                                (skos:exactMatch/@rdf:resource | @rdf:about)[
+                                  replace(lower-case(normalize-space(.)), '^https?://|/+$', '') = $normalizedLicenseUri
+                                ]]"/>
 
                 <xsl:if test="$euDcatLicense != ''">
                   <dct:license>
@@ -264,15 +261,14 @@
           <xsl:choose>
             <xsl:when test="$httpUriInAnchorOrText != '' and $isMappingResourceConstraintsToEuVocabulary = true()">
 
-              <xsl:variable name="licenseUriWithoutHttp"
-                            select="replace($httpUriInAnchorOrText,'https?://','')"/>
+              <xsl:variable name="normalizedLicenseUri"
+                            select="replace(lower-case(normalize-space($httpUriInAnchorOrText)), '^https?://|/+$', '')"/>
 
               <xsl:variable name="euDcatLicense"
                             select="$euLicenses/rdf:RDF/skos:Concept[
-                                                  matches(skos:exactMatch/@rdf:resource,
-                                                          concat('https?://', $licenseUriWithoutHttp, '/?'))
-                                                  or matches(@rdf:about,
-                                                          concat('https?://', $licenseUriWithoutHttp, '/?'))]"/>
+                              (skos:exactMatch/@rdf:resource | @rdf:about)[
+                                replace(lower-case(normalize-space(.)), '^https?://|/+$', '') = $normalizedLicenseUri
+                              ]]"/>
 
               <xsl:if test="$euDcatLicense != ''">
                 <dct:license>

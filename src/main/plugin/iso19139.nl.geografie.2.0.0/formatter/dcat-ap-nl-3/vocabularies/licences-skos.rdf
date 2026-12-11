@@ -1,79 +1,179 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
-  <skos:ConceptScheme xmlns:skos="http://www.w3.org/2004/02/skos/core#" rdf:about="http://geostandaarden.nl/waardelijst/metadata/license">
-    <dc:title xmlns:dc="http://purl.org/dc/elements/1.1/" xml:lang="nl">Beperkingen op publieke toegang</dc:title>
-    <dcterms:issued xmlns:dcterms="http://purl.org/dc/terms/">2018-12-03</dcterms:issued>
-    <dcterms:modified xmlns:dcterms="http://purl.org/dc/terms/">2018-12-03</dcterms:modified>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+         xmlns:dct="http://purl.org/dc/terms/">
+  <!--
+    DCAT-AP-NL 3 licence list snapshot, aligned with the definitive profile
+    published on 2025-05-26. Provider URI matching deliberately tolerates only
+    http/https and a trailing-slash difference; arbitrary values are not repaired.
+  -->
+  <skos:ConceptScheme rdf:about="https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/">
+    <dct:title xml:lang="nl">DCAT-AP-NL Licenties</dct:title>
+    <dct:source rdf:resource="https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties"/>
+    <dct:conformsTo rdf:resource="https://docs.geostandaarden.nl/dcat/dcat-ap-nl30/"/>
+    <dct:issued>2025-05-26</dct:issued>
+    <dct:modified>2026-09-03</dct:modified>
   </skos:ConceptScheme>
-  <skos:Concept xmlns:skos="http://www.w3.org/2004/02/skos/core#" rdf:about="http://creativecommons.org/publicdomain/mark/1.0/deed.nl">
-    <skos:scopeNote xml:lang="nl">Open data (publiek domein)</skos:scopeNote>
-    <skos:prefLabel xml:lang="nl">Open data (publiek domein, Public Domain Mark 1.0) - http://creativecommons.org/publicdomain/mark/1.0/deed.nl</skos:prefLabel>
-    <skos:inScheme rdf:resource="http://geostandaarden.nl/waardelijst/metadata/license" />
+
+  <skos:Concept rdf:about="https://creativecommons.org/publicdomain/zero/1.0/deed.nl">
+    <skos:prefLabel xml:lang="nl">CC0 1.0</skos:prefLabel>
+    <skos:inScheme rdf:resource="https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/"/>
+    <skos:exactMatch rdf:resource="https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/cc0"/>
+    <dct:source rdf:resource="https://creativecommons.org/publicdomain/zero/1.0/deed.nl"/>
   </skos:Concept>
-  <skos:Concept xmlns:skos="http://www.w3.org/2004/02/skos/core#" rdf:about="http://creativecommons.org/publicdomain/zero/1.0/deed.nl">
-    <skos:scopeNote xml:lang="nl">Open data (CCO)</skos:scopeNote>
-    <skos:prefLabel xml:lang="nl">Open data (CCO) - http://creativecommons.org/publicdomain/zero/1.0/deed.nl</skos:prefLabel>
-    <skos:inScheme rdf:resource="http://geostandaarden.nl/waardelijst/metadata/license" />
+  <skos:Concept rdf:about="https://creativecommons.org/publicdomain/mark/1.0/deed.nl">
+    <skos:prefLabel xml:lang="nl">Public Domain Mark 1.0</skos:prefLabel>
+    <skos:inScheme rdf:resource="https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/"/>
+    <skos:exactMatch rdf:resource="https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/public_domain_mark"/>
+    <dct:source rdf:resource="https://creativecommons.org/publicdomain/mark/1.0/deed.nl"/>
   </skos:Concept>
-  <skos:Concept xmlns:skos="http://www.w3.org/2004/02/skos/core#" rdf:about="http://creativecommons.org/licenses/by/3.0/deed.nl">
-    <skos:scopeNote xml:lang="nl">Open data (CC-BY versie 3.0)</skos:scopeNote>
-    <skos:prefLabel xml:lang="nl">Open data (CC-BY versie 3.0) - http://creativecommons.org/licenses/by/3.0/deed.nl</skos:prefLabel>
-    <skos:inScheme rdf:resource="http://geostandaarden.nl/waardelijst/metadata/license" />
+  <skos:Concept rdf:about="https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/niet_open">
+    <skos:prefLabel xml:lang="nl">Niet-Open</skos:prefLabel>
+    <skos:inScheme rdf:resource="https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/"/>
   </skos:Concept>
-  <skos:Concept xmlns:skos="http://www.w3.org/2004/02/skos/core#" rdf:about="http://creativecommons.org/licenses/by/4.0/deed.nl">
-    <skos:scopeNote xml:lang="nl">Open data (CC-BY  versie 4.0)</skos:scopeNote>
-    <skos:prefLabel xml:lang="nl">Open data (CC-BY  versie 4.0) - http://creativecommons.org/licenses/by/4.0/deed.nl</skos:prefLabel>
-    <skos:inScheme rdf:resource="http://geostandaarden.nl/waardelijst/metadata/license" />
+  <skos:Concept rdf:about="https://creativecommons.org/licenses/by/1.0/deed.nl">
+    <skos:prefLabel xml:lang="nl">CC BY 1.0</skos:prefLabel>
+    <skos:inScheme rdf:resource="https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/"/>
+    <skos:exactMatch rdf:resource="https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/naamsvermelding10"/>
+    <dct:source rdf:resource="https://creativecommons.org/licenses/by/1.0/deed.nl"/>
   </skos:Concept>
-  <skos:Concept xmlns:skos="http://www.w3.org/2004/02/skos/core#" rdf:about="http://creativecommons.org/licenses/by-sa/3.0/deed.nl">
-    <skos:scopeNote xml:lang="nl">Gebruiksvoorwaarden (CC-by-sa versie 3.0)</skos:scopeNote>
-    <skos:prefLabel xml:lang="nl">Gebruiksvoorwaarden (CC-by-sa versie 3.0) - http://creativecommons.org/licenses/by-sa/3.0/deed.nl</skos:prefLabel>
-    <skos:inScheme rdf:resource="http://geostandaarden.nl/waardelijst/metadata/license" />
+  <skos:Concept rdf:about="https://creativecommons.org/licenses/by/2.0/deed.nl">
+    <skos:prefLabel xml:lang="nl">CC BY 2.0</skos:prefLabel>
+    <skos:inScheme rdf:resource="https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/"/>
+    <skos:exactMatch rdf:resource="https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/naamsvermelding20"/>
+    <dct:source rdf:resource="https://creativecommons.org/licenses/by/2.0/deed.nl"/>
   </skos:Concept>
-  <skos:Concept xmlns:skos="http://www.w3.org/2004/02/skos/core#" rdf:about="http://creativecommons.org/licenses/by-sa/4.0/deed.nl">
-    <skos:scopeNote xml:lang="nl">Gebruiksvoorwaarden (CC-by-sa versie 4.0)</skos:scopeNote>
-    <skos:prefLabel xml:lang="nl">Gebruiksvoorwaarden (CC-by-sa versie 4.0) - http://creativecommons.org/licenses/by-sa/4.0/deed.nl</skos:prefLabel>
-    <skos:inScheme rdf:resource="http://geostandaarden.nl/waardelijst/metadata/license" />
+  <skos:Concept rdf:about="https://creativecommons.org/licenses/by/3.0/deed.nl">
+    <skos:prefLabel xml:lang="nl">CC BY 3.0</skos:prefLabel>
+    <skos:inScheme rdf:resource="https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/"/>
+    <skos:exactMatch rdf:resource="https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/naamsvermelding30"/>
+    <dct:source rdf:resource="https://creativecommons.org/licenses/by/3.0/deed.nl"/>
   </skos:Concept>
-  <skos:Concept xmlns:skos="http://www.w3.org/2004/02/skos/core#" rdf:about="http://creativecommons.org/licenses/by-nc/3.0/deed.nl">
-    <skos:scopeNote xml:lang="nl">Gebruiksvoorwaarden (CC-by-nc versie 3.0)</skos:scopeNote>
-    <skos:prefLabel xml:lang="nl">Gebruiksvoorwaarden (CC-by-nc versie 3.0) - http://creativecommons.org/licenses/by-nc/3.0/deed.nl</skos:prefLabel>
-    <skos:inScheme rdf:resource="http://geostandaarden.nl/waardelijst/metadata/license" />
+  <skos:Concept rdf:about="https://creativecommons.org/licenses/by/4.0/deed.nl">
+    <skos:prefLabel xml:lang="nl">CC BY 4.0</skos:prefLabel>
+    <skos:inScheme rdf:resource="https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/"/>
+    <skos:exactMatch rdf:resource="https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/naamsvermelding40"/>
+    <dct:source rdf:resource="https://creativecommons.org/licenses/by/4.0/deed.nl"/>
   </skos:Concept>
-  <skos:Concept xmlns:skos="http://www.w3.org/2004/02/skos/core#" rdf:about="http://creativecommons.org/licenses/by-nc/4.0/deed.nl">
-    <skos:scopeNote xml:lang="nl">Gebruiksvoorwaarden (CC-by-nc versie 4.0)</skos:scopeNote>
-    <skos:prefLabel xml:lang="nl">Gebruiksvoorwaarden (CC-by-nc versie 4.0) - http://creativecommons.org/licenses/by-nc/4.0/deed.nl</skos:prefLabel>
-    <skos:inScheme rdf:resource="http://geostandaarden.nl/waardelijst/metadata/license" />
+  <skos:Concept rdf:about="https://creativecommons.org/licenses/by-sa/1.0/deed.nl">
+    <skos:prefLabel xml:lang="nl">CC BY-SA 1.0</skos:prefLabel>
+    <skos:inScheme rdf:resource="https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/"/>
+    <skos:exactMatch rdf:resource="https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/naamsvermelding_gelijkdelen10"/>
+    <dct:source rdf:resource="https://creativecommons.org/licenses/by-sa/1.0/deed.nl"/>
   </skos:Concept>
-  <skos:Concept xmlns:skos="http://www.w3.org/2004/02/skos/core#" rdf:about="http://creativecommons.org/licenses/by-nc-sa/3.0/deed.nl">
-    <skos:scopeNote xml:lang="nl">Gebruiksvoorwaarden (CC-by-nc-sa versie 3.0)</skos:scopeNote>
-    <skos:prefLabel xml:lang="nl">Gebruiksvoorwaarden (CC-by-nc-sa versie 3.0) - http://creativecommons.org/licenses/by-nc-sa/3.0/deed.nl</skos:prefLabel>
-    <skos:inScheme rdf:resource="http://geostandaarden.nl/waardelijst/metadata/license" />
+  <skos:Concept rdf:about="https://creativecommons.org/licenses/by-sa/2.0/deed.nl">
+    <skos:prefLabel xml:lang="nl">CC BY-SA 2.0</skos:prefLabel>
+    <skos:inScheme rdf:resource="https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/"/>
+    <skos:exactMatch rdf:resource="https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/naamsvermelding_gelijkdelen20"/>
+    <dct:source rdf:resource="https://creativecommons.org/licenses/by-sa/2.0/deed.nl"/>
   </skos:Concept>
-  <skos:Concept xmlns:skos="http://www.w3.org/2004/02/skos/core#" rdf:about="http://creativecommons.org/licenses/by-nc-sa/4.0/deed.nl">
-    <skos:scopeNote xml:lang="nl">Gebruiksvoorwaarden (CC-by-nc-sa versie 4.0)</skos:scopeNote>
-    <skos:prefLabel xml:lang="nl">Gebruiksvoorwaarden (CC-by-nc-sa versie 4.0) - http://creativecommons.org/licenses/by-nc-sa/4.0/deed.nl</skos:prefLabel>
-    <skos:inScheme rdf:resource="http://geostandaarden.nl/waardelijst/metadata/license" />
+  <skos:Concept rdf:about="https://creativecommons.org/licenses/by-sa/3.0/deed.nl">
+    <skos:prefLabel xml:lang="nl">CC BY-SA 3.0</skos:prefLabel>
+    <skos:inScheme rdf:resource="https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/"/>
+    <skos:exactMatch rdf:resource="https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/naamsvermelding_gelijkdelen30"/>
+    <dct:source rdf:resource="https://creativecommons.org/licenses/by-sa/3.0/deed.nl"/>
   </skos:Concept>
-  <skos:Concept xmlns:skos="http://www.w3.org/2004/02/skos/core#" rdf:about="http://creativecommons.org/licenses/by-nd/3.0/deed.nl">
-    <skos:scopeNote xml:lang="nl">Gebruiksvoorwaarden (CC-by-nd versie 3.0)</skos:scopeNote>
-    <skos:prefLabel xml:lang="nl">Gebruiksvoorwaarden (CC-by-nd versie 3.0) - http://creativecommons.org/licenses/by-nd/3.0/deed.nl</skos:prefLabel>
-    <skos:inScheme rdf:resource="http://geostandaarden.nl/waardelijst/metadata/license" />
+  <skos:Concept rdf:about="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">
+    <skos:prefLabel xml:lang="nl">CC BY-SA 4.0</skos:prefLabel>
+    <skos:inScheme rdf:resource="https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/"/>
+    <skos:exactMatch rdf:resource="https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/naamsvermelding_gelijkdelen40"/>
+    <dct:source rdf:resource="https://creativecommons.org/licenses/by-sa/4.0/deed.nl"/>
   </skos:Concept>
-  <skos:Concept xmlns:skos="http://www.w3.org/2004/02/skos/core#" rdf:about="http://creativecommons.org/licenses/by-nd/4.0/deed.nl">
-    <skos:scopeNote xml:lang="nl">Gebruiksvoorwaarden (CC-by-nd versie 4.0)</skos:scopeNote>
-    <skos:prefLabel xml:lang="nl">Gebruiksvoorwaarden (CC-by-nd versie 4.0) - http://creativecommons.org/licenses/by-nd/4.0/deed.nl</skos:prefLabel>
-    <skos:inScheme rdf:resource="http://geostandaarden.nl/waardelijst/metadata/license" />
+  <skos:Concept rdf:about="https://creativecommons.org/licenses/by-nc/1.0/deed.nl">
+    <skos:prefLabel xml:lang="nl">CC BY-NC 1.0</skos:prefLabel>
+    <skos:inScheme rdf:resource="https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/"/>
+    <skos:exactMatch rdf:resource="https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/naamsvermelding_niet_commercieel10"/>
+    <dct:source rdf:resource="https://creativecommons.org/licenses/by-nc/1.0/deed.nl"/>
   </skos:Concept>
-  <skos:Concept xmlns:skos="http://www.w3.org/2004/02/skos/core#" rdf:about="http://creativecommons.org/licenses/by-nc-nd/3.0/deed.nl">
-    <skos:scopeNote xml:lang="nl">Gebruiksvoorwaarden (CC-by-nc-nd versie 3.0)</skos:scopeNote>
-    <skos:prefLabel xml:lang="nl">Gebruiksvoorwaarden (CC-by-nc-nd versie 3.0) - http://creativecommons.org/licenses/by-nc-nd/3.0/deed.nl</skos:prefLabel>
-    <skos:inScheme rdf:resource="http://geostandaarden.nl/waardelijst/metadata/license" />
+  <skos:Concept rdf:about="https://creativecommons.org/licenses/by-nc/2.0/deed.nl">
+    <skos:prefLabel xml:lang="nl">CC BY-NC 2.0</skos:prefLabel>
+    <skos:inScheme rdf:resource="https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/"/>
+    <skos:exactMatch rdf:resource="https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/naamsvermelding_niet_commercieel20"/>
+    <dct:source rdf:resource="https://creativecommons.org/licenses/by-nc/2.0/deed.nl"/>
   </skos:Concept>
-  <skos:Concept xmlns:skos="http://www.w3.org/2004/02/skos/core#" rdf:about="http://creativecommons.org/licenses/by-nc-nd/4.0/deed.nl">
-    <skos:scopeNote xml:lang="nl">Gebruiksvoorwaarden (CC-by-nc-nd versie 4.0)</skos:scopeNote>
-    <skos:prefLabel xml:lang="nl">Gebruiksvoorwaarden (CC-by-nc-nd versie 4.0) - http://creativecommons.org/licenses/by-nc-nd/4.0/deed.nl</skos:prefLabel>
-    <skos:inScheme rdf:resource="http://geostandaarden.nl/waardelijst/metadata/license" />
+  <skos:Concept rdf:about="https://creativecommons.org/licenses/by-nc/3.0/deed.nl">
+    <skos:prefLabel xml:lang="nl">CC BY-NC 3.0</skos:prefLabel>
+    <skos:inScheme rdf:resource="https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/"/>
+    <skos:exactMatch rdf:resource="https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/naamsvermelding_niet_commercieel30"/>
+    <dct:source rdf:resource="https://creativecommons.org/licenses/by-nc/3.0/deed.nl"/>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://creativecommons.org/licenses/by-nc/4.0/deed.nl">
+    <skos:prefLabel xml:lang="nl">CC BY-NC 4.0</skos:prefLabel>
+    <skos:inScheme rdf:resource="https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/"/>
+    <skos:exactMatch rdf:resource="https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/naamsvermelding_niet_commercieel40"/>
+    <dct:source rdf:resource="https://creativecommons.org/licenses/by-nc/4.0/deed.nl"/>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://creativecommons.org/licenses/by-nd/1.0/deed.nl">
+    <skos:prefLabel xml:lang="nl">CC BY-ND 1.0</skos:prefLabel>
+    <skos:inScheme rdf:resource="https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/"/>
+    <skos:exactMatch rdf:resource="https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/naamsvermelding_geen_afgeleide_werken10"/>
+    <dct:source rdf:resource="https://creativecommons.org/licenses/by-nd/1.0/deed.nl"/>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://creativecommons.org/licenses/by-nd/2.0/deed.nl">
+    <skos:prefLabel xml:lang="nl">CC BY-ND 2.0</skos:prefLabel>
+    <skos:inScheme rdf:resource="https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/"/>
+    <skos:exactMatch rdf:resource="https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/naamsvermelding_geen_afgeleide_werken20"/>
+    <dct:source rdf:resource="https://creativecommons.org/licenses/by-nd/2.0/deed.nl"/>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://creativecommons.org/licenses/by-nd/3.0/deed.nl">
+    <skos:prefLabel xml:lang="nl">CC BY-ND 3.0</skos:prefLabel>
+    <skos:inScheme rdf:resource="https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/"/>
+    <skos:exactMatch rdf:resource="https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/naamsvermelding_geen_afgeleide_werken30"/>
+    <dct:source rdf:resource="https://creativecommons.org/licenses/by-nd/3.0/deed.nl"/>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://creativecommons.org/licenses/by-nd/4.0/deed.nl">
+    <skos:prefLabel xml:lang="nl">CC BY-ND 4.0</skos:prefLabel>
+    <skos:inScheme rdf:resource="https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/"/>
+    <skos:exactMatch rdf:resource="https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/naamsvermelding_geen_afgeleide_werken40"/>
+    <dct:source rdf:resource="https://creativecommons.org/licenses/by-nd/4.0/deed.nl"/>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://creativecommons.org/licenses/by-nc-sa/1.0/deed.nl">
+    <skos:prefLabel xml:lang="nl">CC BY-NC-SA 1.0</skos:prefLabel>
+    <skos:inScheme rdf:resource="https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/"/>
+    <skos:exactMatch rdf:resource="https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/naamsvermelding_niet_commercieel_gelijk_delen10"/>
+    <dct:source rdf:resource="https://creativecommons.org/licenses/by-nc-sa/1.0/deed.nl"/>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://creativecommons.org/licenses/by-nc-sa/2.0/deed.nl">
+    <skos:prefLabel xml:lang="nl">CC BY-NC-SA 2.0</skos:prefLabel>
+    <skos:inScheme rdf:resource="https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/"/>
+    <skos:exactMatch rdf:resource="https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/naamsvermelding_niet_commercieel_gelijk_delen20"/>
+    <dct:source rdf:resource="https://creativecommons.org/licenses/by-nc-sa/2.0/deed.nl"/>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://creativecommons.org/licenses/by-nc-sa/3.0/deed.nl">
+    <skos:prefLabel xml:lang="nl">CC BY-NC-SA 3.0</skos:prefLabel>
+    <skos:inScheme rdf:resource="https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/"/>
+    <skos:exactMatch rdf:resource="https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/naamsvermelding_niet_commercieel_gelijk_delen30"/>
+    <dct:source rdf:resource="https://creativecommons.org/licenses/by-nc-sa/3.0/deed.nl"/>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.nl">
+    <skos:prefLabel xml:lang="nl">CC BY-NC-SA 4.0</skos:prefLabel>
+    <skos:inScheme rdf:resource="https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/"/>
+    <skos:exactMatch rdf:resource="https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/naamsvermelding_niet_commercieel_gelijk_delen40"/>
+    <dct:source rdf:resource="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.nl"/>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://creativecommons.org/licenses/by-nc-nd/1.0/deed.nl">
+    <skos:prefLabel xml:lang="nl">CC BY-NC-ND 1.0</skos:prefLabel>
+    <skos:inScheme rdf:resource="https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/"/>
+    <skos:exactMatch rdf:resource="https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/naamsvermelding_niet_commercieel_geen_afgeleide_werken10"/>
+    <dct:source rdf:resource="https://creativecommons.org/licenses/by-nc-nd/1.0/deed.nl"/>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://creativecommons.org/licenses/by-nc-nd/2.0/deed.nl">
+    <skos:prefLabel xml:lang="nl">CC BY-NC-ND 2.0</skos:prefLabel>
+    <skos:inScheme rdf:resource="https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/"/>
+    <skos:exactMatch rdf:resource="https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/naamsvermelding_niet_commercieel_geen_afgeleide_werken20"/>
+    <dct:source rdf:resource="https://creativecommons.org/licenses/by-nc-nd/2.0/deed.nl"/>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://creativecommons.org/licenses/by-nc-nd/3.0/deed.nl">
+    <skos:prefLabel xml:lang="nl">CC BY-NC-ND 3.0</skos:prefLabel>
+    <skos:inScheme rdf:resource="https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/"/>
+    <skos:exactMatch rdf:resource="https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/naamsvermelding_niet_commercieel_geen_afgeleide_werken30"/>
+    <dct:source rdf:resource="https://creativecommons.org/licenses/by-nc-nd/3.0/deed.nl"/>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.nl">
+    <skos:prefLabel xml:lang="nl">CC BY-NC-ND 4.0</skos:prefLabel>
+    <skos:inScheme rdf:resource="https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/"/>
+    <skos:exactMatch rdf:resource="https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/naamsvermelding_niet_commercieel_geen_afgeleide_werken40"/>
+    <dct:source rdf:resource="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.nl"/>
   </skos:Concept>
 </rdf:RDF>
 

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <xsl:stylesheet version="2.0"
                 xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+                xmlns:xs="http://www.w3.org/2001/XMLSchema"
                 xmlns:cit="http://standards.iso.org/iso/19115/-3/cit/2.0"
                 xmlns:mdb="http://standards.iso.org/iso/19115/-3/mdb/2.0"
                 xmlns:mri="http://standards.iso.org/iso/19115/-3/mri/1.0"
@@ -10,6 +11,7 @@
                 xmlns:mrs="http://standards.iso.org/iso/19115/-3/mrs/1.0"
                 xmlns:mrd="http://standards.iso.org/iso/19115/-3/mrd/1.0"
                 xmlns:mcc="http://standards.iso.org/iso/19115/-3/mcc/1.0"
+                xmlns:srv="http://standards.iso.org/iso/19115/-3/srv/2.0"
                 xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
                 xmlns:mdUtil="java:org.fao.geonet.api.records.MetadataUtils"
                 xmlns:util="java:org.fao.geonet.util.XslUtil"
@@ -21,6 +23,8 @@
 
   <xsl:variable name="nodeUrl"
                 select="util:getSettingValue('nodeUrl')"/>
+  <xsl:variable name="metadataPagePrefix"
+                select="concat($nodeUrl, 'dut/catalog.search#/metadata/')"/>
 
   <!-- Resource
    Unsupported:
@@ -33,13 +37,22 @@
   <xsl:template name="iso19115-3-to-dcat-ap-nl-resource"
                 match="mdb:MD_Metadata" >
 
-    <xsl:variable name="isServiceMetadata" select="name(mdb:identificationInfo/*[1]) = 'srv:SV_ServiceIdentification'" />
+    <xsl:variable name="isServiceMetadata"
+                  select="exists((mdb:identificationInfo/*)[1][self::srv:SV_ServiceIdentification])"/>
+    <xsl:variable name="isDataService"
+                  select="mdb:metadataScope/*/mdb:resourceScope/*/@codeListValue = 'service'"/>
 
     <xsl:variable name="isSeriesMetadata" select="mdb:metadataScope/mdb:MD_MetadataScope/mdb:resourceScope/mcc:MD_ScopeCode/@codeListValue = 'series'" />
 
     <xsl:if test="$isServiceMetadata">
       <xsl:apply-templates mode="iso19115-3-to-dcat"
                            select="mdb:metadataIdentifier" />
+    </xsl:if>
+
+    <xsl:if test="$isDataService">
+      <foaf:page>
+        <foaf:Document rdf:about="{$metadataPagePrefix}{mdb:metadataIdentifier/*/mcc:code/*}"/>
+      </foaf:page>
     </xsl:if>
 
     <xsl:choose>
@@ -76,7 +89,9 @@
     </xsl:choose>
 
 
-    <xsl:call-template name="related-record"/>
+    <xsl:call-template name="related-record">
+      <xsl:with-param name="isDataService" select="$isDataService"/>
+    </xsl:call-template>
 
   </xsl:template>
 
@@ -94,6 +109,7 @@
 
 
   <xsl:template name="related-record">
+    <xsl:param name="isDataService" as="xs:boolean" select="false()"/>
     <xsl:variable name="associations"
                         select="mdUtil:getAssociatedAsXml(mdb:metadataIdentifier/*/mcc:code/*/text())"
                         as="node()?"/>
@@ -128,6 +144,10 @@
         </xsl:when>
         <xsl:when test="local-name() = 'siblings'">
           <dct:references rdf:resource="{$recordUri}"/>
+        </xsl:when>
+        <xsl:when test="local-name() = 'datasets' and $isDataService">
+          <!-- Leave the dataset type to the linked record so standalone HVD validation skips it. -->
+          <dcat:servesDataset rdf:resource="{$recordUri}"/>
         </xsl:when>
         <xsl:when test="local-name() = 'datasets'">
           <dcat:servesDataset>

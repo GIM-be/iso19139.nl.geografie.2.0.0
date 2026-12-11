@@ -16,7 +16,6 @@
                 xmlns:skos="http://www.w3.org/2004/02/skos/core#"
                 xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
                 xmlns:dct="http://purl.org/dc/terms/"
-                xmlns:util="java:org.fao.geonet.util.XslUtil"
                 exclude-result-prefixes="#all">
 
   <xsl:import href="./dcat-ap-nl-utils.xsl" />
@@ -168,16 +167,13 @@
     <xsl:param name="additionalProperties"
                as="node()*"/>
     <xsl:variable name="properties" as="node()*">
-      <xsl:variable name="resourcePrefix"
-                    select="concat(util:getSettingValue('nodeUrl'), 'dut/catalog.search#/metadata/')" />
-
       <xsl:variable name="metadataIdentifier"
                     as="node()?">
         <xsl:apply-templates mode="iso19115-3-to-dcat"
                              select="mdb:metadataIdentifier"/>
       </xsl:variable>
 
-      <dct:source rdf:resource="{concat($resourcePrefix, $metadataIdentifier)}"/>
+      <dct:source rdf:resource="{concat($metadataPagePrefix, $metadataIdentifier)}"/>
 
       <dct:conformsTo>
         <dct:Standard rdf:about="https://docs.geostandaarden.nl/dcat/dcat-ap-nl30/"/>

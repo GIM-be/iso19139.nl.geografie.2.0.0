@@ -119,19 +119,10 @@
     <xsl:variable name="pointsToService" select="false()"/>
 
     <xsl:choose>
-      <xsl:when test="$function = ('information', 'search', 'completeMetadata', 'browseGraphic', 'upload', 'emailService')
-                      or matches($protocol, 'WWW:LINK.*')">
-        <foaf:page>
-          <foaf:Document rdf:about="{$url}">
-            <xsl:apply-templates mode="iso19115-3-to-dcat"
-                                 select="*/cit:name[normalize-space(.) != '']
-                                        |*/cit:description[normalize-space(.) != '']"/>
-          </foaf:Document>
-        </foaf:page>
-      </xsl:when>
-      <xsl:when test="$protocolAnchor = 'https://www.w3.org/TR/vocab-dcat-2/#Property:resource_landing_page'">
+      <xsl:when test="normalize-space($url) = ''"/>
+      <xsl:when test="lower-case(normalize-space($protocol)) = 'landingpage'">
         <dcat:landingPage>
-          <foaf:Document rdf:about="{*/cit:linkage/*/text()}">
+          <foaf:Document rdf:about="{$url}">
             <xsl:for-each select="*/cit:name">
               <xsl:call-template name="rdf-localised">
                 <xsl:with-param name="nodeName" select="'dct:title'"/>
@@ -145,10 +136,13 @@
           </foaf:Document>
         </dcat:landingPage>
       </xsl:when>
+      <xsl:when test="$function = ('information', 'search', 'completeMetadata', 'browseGraphic', 'upload', 'emailService')
+                      or matches($protocol, 'WWW:LINK.*', 'i')">
+        <!-- These links are not landing pages unless the protocol explicitly says so. -->
+      </xsl:when>
       <xsl:when test="$isServiceMetadata or $isSeriesMetadata">
         <!-- Don't add distribution for service or series metadata -->
       </xsl:when>
-      <xsl:when test="normalize-space($url) = ''"/>
       <xsl:otherwise>
         <dcat:distribution>
           <dcat:Distribution>
@@ -480,17 +474,7 @@
   <xsl:template mode="iso19115-3-to-dcat"
                 match="mdb:identificationInfo/*/mri:graphicOverview[*/mcc:fileName/*/text() != '']">
 
-    <xsl:variable name="isSeriesMetadata" select="//mdb:MD_Metadata/mdb:metadataScope/mdb:MD_MetadataScope/mdb:resourceScope/mcc:MD_ScopeCode/@codeListValue = 'series'" />
     <xsl:variable name="isServiceMetadata" select="exists(//mdb:MD_Metadata/mdb:identificationInfo/srv:SV_ServiceIdentification)" />
-
-    <xsl:if test="not($isSeriesMetadata)">
-      <foaf:page>
-        <foaf:Document rdf:about="{*/mcc:fileName/*/text()}">
-          <xsl:apply-templates mode="iso19115-3-to-dcat"
-                               select="*/mcc:fileDescription[normalize-space(.) != '']"/>
-        </foaf:Document>
-      </foaf:page>
-    </xsl:if>
 
     <xsl:if test="not($isServiceMetadata)">
       <adms:sample rdf:resource="{*/mcc:fileName/*/text()}" />

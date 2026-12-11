@@ -112,6 +112,38 @@
     <xsl:variable name="protocolAnchor"
                   select="*/cit:protocol/*/@xlink:href"/>
 
+    <xsl:variable name="normalizedProtocolAnchor"
+                  select="lower-case(normalize-space(($protocolAnchor)[1]))"/>
+
+    <xsl:variable name="downloadableProtocolLabels"
+                  as="xs:string*"
+                  select="('gml', 'kml', 'geojson', 'gpkg', 'json', 'jsonld', 'rdf-xml',
+                           'xml', 'zip', 'png', 'gif', 'jp2', 'tiff', 'csv',
+                           'mapbox-vector-tile', 'wmc')"/>
+
+    <xsl:variable name="downloadableMediaTypes"
+                  as="xs:string*"
+                  select="('application/gml+xml', 'application/vnd.google-earth.kml+xml',
+                           'application/geo+json', 'application/geopackage+sqlite3',
+                           'application/json', 'application/ld+json', 'application/rdf+xml',
+                           'application/xml', 'application/zip', 'image/png', 'image/gif',
+                           'image/jp2', 'image/tiff', 'text/csv',
+                           'application/vnd.mapbox-vector-tile')"/>
+
+    <xsl:variable name="protocolAnchorMediaType"
+                  as="xs:string?"
+                  select="if (matches($normalizedProtocolAnchor, '^https?://www\.iana\.org/assignments/media-types/'))
+                          then replace($normalizedProtocolAnchor, '^https?://www\.iana\.org/assignments/media-types/', '')
+                          else ()"/>
+
+    <xsl:variable name="isDownloadableProtocol"
+                  as="xs:boolean"
+                  select="$protocol = $downloadableProtocolLabels
+                          or $protocol = $downloadableMediaTypes
+                          or $protocolAnchorMediaType = $downloadableMediaTypes
+                          or $protocol = ('inspire atom', 'inspire:atom', 'atom')
+                          or $normalizedProtocolAnchor = 'https://tools.ietf.org/html/rfc4287'"/>
+
     <xsl:variable name="function"
                   select="*/cit:function/*/@codeListValue"/>
 
@@ -210,7 +242,7 @@
 
             This protocol list is GeoNetwork specific. It is not part of the ISO 19115-3 standard.
             -->
-            <xsl:if test="matches($protocol, 'gml|geojson|gpkg|tiff|kml|csv|zip|wmc|json|jsonld|rdf-xml|xml|png|gif|jp2|mapbox-vector-tile')">
+            <xsl:if test="$isDownloadableProtocol">
               <dcat:downloadURL rdf:resource="{$url}"/>
             </xsl:if>
 
@@ -242,7 +274,7 @@
             Usage note:	While it is recommended that the size be given as an integer, alternative literals such as '1.5 MB' are sometimes used.
             -->
             <!-- Only add byteSize for distributions that are downloadable and have a size -->
-            <xsl:if test="matches($protocol, 'gml|geojson|gpkg|tiff|kml|csv|zip|wmc|json|jsonld|rdf-xml|xml|png|gif|jp2|mapbox-vector-tile')">
+            <xsl:if test="$isDownloadableProtocol">
               <xsl:for-each select="ancestor::mrd:MD_DigitalTransferOptions/mrd:transferSize/*/text()[. castable as xs:double]">
                 <!-- Not valid for eu-dcat-ap <dcat:byteSize><xsl:value-of select="concat(., ' MB')"/></dcat:byteSize>-->
                 <dcat:byteSize rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger"><xsl:value-of select="format-number(. * 1048576, '#')"/></dcat:byteSize>
